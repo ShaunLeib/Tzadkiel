@@ -1,0 +1,25 @@
+# Data ingestion
+requests==2.31.0
+beautifulsoup4==4.12.3
+lxml==5.1.0
+pypdf==4.1.0
+feedparser==6.0.11
+
+# Processing & embeddings
+sentence-transformers==2.7.0
+langchain==0.1.20
+langchain-community==0.0.38
+tiktoken==0.6.0
+
+# Vector store
+chromadb==0.4.24
+
+# LLM (local or API)
+langchain-openai==0.1.7
+openai==1.23.0
+
+# Utilities
+python-dotenv==1.0.1
+pydantic==2.7.0
+tqdm==4.66.2
+tenacity==8.2.3

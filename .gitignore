@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+data/raw/
+data/processed/
+data/vector_db/
+notebooks/.ipynb_checkpoints/
