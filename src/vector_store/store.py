@@ -1,3 +1,4 @@
+import hashlib
 from pathlib import Path
 from typing import List, Optional
 import logging
@@ -39,11 +40,20 @@ class VectorStore:
             return
 
         texts = [c["text"] for c in chunks]
-        metadatas = [c["metadata"] for c in chunks]
+        # ChromaDB rejects None values — replace with empty string
+        metadatas = [
+            {k: v if v is not None else "" for k, v in c["metadata"].items()}
+            for c in chunks
+        ]
 
-        # Generate stable IDs from source + chunk index
+        # Generate stable, unique IDs from a hash of source + title + chunk_index.
+        # Hashing avoids collisions when multiple documents share the same source URL
+        # (e.g. all CBO GitHub datasets point to the same repo URL).
         ids = [
-            f"{m.get('source','')}__{m.get('chunk_index', i)}"
+            hashlib.md5(
+                f"{m.get('source','')}|{m.get('title','')}|{m.get('chunk_index', i)}"
+                .encode()
+            ).hexdigest()
             for i, m in enumerate(metadatas)
         ]
 

@@ -14,6 +14,7 @@ for d in [RAW_DATA_DIR, PROCESSED_DATA_DIR, VECTOR_DB_DIR]:
     d.mkdir(parents=True, exist_ok=True)
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
 
 # Chunking
 CHUNK_SIZE = 1000
